@@ -1,25 +1,19 @@
 using System;
 using System.Collections.Generic;
+using wordle.Repositories;
 
 public class GenerateWord
-{
-    private List<string> words;
-    private Random random;
+{   
+    public WordRepository wordRepository;
 
     public GenerateWord()
     {
-        random = new Random();
-        words = new List<string>();
-        words.Add("APPLE");
-        words.Add("MANGO");
-        words.Add("GRAPE");
-        words.Add("TRAIN");
-        words.Add("BRAIN");
+        wordRepository = new WordRepository();
     }
 
-    public string ReturnRandomWord()
+    public string GetRandomWord()
     {
-        int index = random.Next(0, words.Count);
-        return words[index];
+        return wordRepository.GetRandomWord().ToUpper();
     }
+
 }

@@ -4,11 +4,11 @@ public class Feedback
 {
     public char[] GenerateFeedback(string word, string guess)
     {
-        char[] feedback = new char[5];
-        bool[] hidden = new bool[5];
-        bool[] match = new bool[5];
+        char[] feedback = new char[5]; 
+        bool[] hidden = new bool[5]; // tracks which letters have matched
+        bool[] match = new bool[5]; // tracks which letters are in exact position
 
-        for(int i = 0; i < 5; i++)
+        for(int i = 0; i < 5; i++) // to find G
         {
             if(guess[i] == word[i])
             {
@@ -18,7 +18,7 @@ public class Feedback
             }
         }
 
-        for(int i = 0; i < 5; i++)
+        for(int i = 0; i < 5; i++) // to find Y and X
         {
             if(match[i] == true) { continue; }
 
@@ -43,7 +43,7 @@ public class Feedback
         return feedback;
     }
 
-    public bool CorrectGuess(char[] feedback)
+    public bool CorrectGuess(char[] feedback) // check if every char in feedback is G
     {
         for(int i = 0; i < 5; i++)
         {

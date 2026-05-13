@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "M5Ar5In4zTw=",
+  "dgSpecHash": "zuIKDTeZMCk=",
   "success": true,
-  "projectFilePath": "/Users/sasisekharapreetamkommavarapu/Documents/presidio/c#game-wordle/wordle/wordle.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "/Users/sasisekharapreetamkommavarapu/wordlecsharp/wordle.csproj",
+  "expectedPackageFiles": [
+    "/Users/sasisekharapreetamkommavarapu/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/10.0.0/microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512",
+    "/Users/sasisekharapreetamkommavarapu/.nuget/packages/microsoft.extensions.logging.abstractions/10.0.0/microsoft.extensions.logging.abstractions.10.0.0.nupkg.sha512",
+    "/Users/sasisekharapreetamkommavarapu/.nuget/packages/npgsql/10.0.2/npgsql.10.0.2.nupkg.sha512"
+  ],
   "logs": []
 }

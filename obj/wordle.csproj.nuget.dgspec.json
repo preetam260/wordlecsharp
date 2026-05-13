@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/sasisekharapreetamkommavarapu/Documents/presidio/c#game-wordle/wordle/wordle.csproj": {}
+    "/Users/sasisekharapreetamkommavarapu/wordlecsharp/wordle.csproj": {}
   },
   "projects": {
-    "/Users/sasisekharapreetamkommavarapu/Documents/presidio/c#game-wordle/wordle/wordle.csproj": {
+    "/Users/sasisekharapreetamkommavarapu/wordlecsharp/wordle.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/sasisekharapreetamkommavarapu/Documents/presidio/c#game-wordle/wordle/wordle.csproj",
+        "projectUniqueName": "/Users/sasisekharapreetamkommavarapu/wordlecsharp/wordle.csproj",
         "projectName": "wordle",
-        "projectPath": "/Users/sasisekharapreetamkommavarapu/Documents/presidio/c#game-wordle/wordle/wordle.csproj",
+        "projectPath": "/Users/sasisekharapreetamkommavarapu/wordlecsharp/wordle.csproj",
         "packagesPath": "/Users/sasisekharapreetamkommavarapu/.nuget/packages/",
-        "outputPath": "/Users/sasisekharapreetamkommavarapu/Documents/presidio/c#game-wordle/wordle/obj/",
+        "outputPath": "/Users/sasisekharapreetamkommavarapu/wordlecsharp/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/sasisekharapreetamkommavarapu/.nuget/NuGet/NuGet.Config"
@@ -43,6 +43,12 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Npgsql": {
+              "target": "Package",
+              "version": "[10.0.2, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

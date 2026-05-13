@@ -1,5 +1,7 @@
 using System;
 using System.Runtime.ConstrainedExecution;
+using wordle.Models;
+using wordle.Repositories;
 
 public class Game
 {
@@ -8,17 +10,21 @@ public class Game
     private GuessValidator guessValidator;
     private string hiddenword;
     private int maxattempts = 6;
+    private User user;
+    private ScoreRepository scoreRepository;
 
-    public Game()
+    public Game(User user)
     {
+        this.user = user;
         feedback = new Feedback();
         generateWord = new GenerateWord();
         guessValidator = new GuessValidator();
+        scoreRepository = new ScoreRepository();
     }
 
     public void Start()
     {
-        hiddenword = generateWord.ReturnRandomWord();
+        hiddenword = generateWord.GetRandomWord();
         StartGame();
     }
 
@@ -85,15 +91,29 @@ public class Game
 
         if(won)
         {
+            Score score = new Score
+            {
+                UserId = user.Id,
+                PlayerScore = 10 - attemptnumber, //static scoring
+            };
+            scoreRepository.AddScore(score);
             Console.ForegroundColor = ConsoleColor.Green;
             System.Console.WriteLine("You have guessed the word");
+            System.Console.WriteLine($"Score: '{score.PlayerScore}");
             string attemptComment = GetAttemptComment(attemptnumber);
             System.Console.WriteLine(attemptComment);
         }
 
         else
         {
+            Score score = new Score
+            {
+                UserId = user.Id,
+                PlayerScore = 0, // 0 in case of a loss
+            };
+            scoreRepository.AddScore(score);
             Console.ForegroundColor = ConsoleColor.Red;
+            System.Console.WriteLine($"Score: '{score.PlayerScore}");
             System.Console.WriteLine("youre out of guesses better luck next time");
             Console.ResetColor();
         }
@@ -102,7 +122,7 @@ public class Game
 
     public void ResetColor()
     {
-        Console.ForegroundColor = ConsoleColor.White;
+        Console.ForegroundColor = ConsoleColor.White; // otherwise previous color continues
     }
     public string GetAttemptComment(int attemptnumber)
     {
